@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Entradas - CineMagic</title>
+    <style>
+        :root {
+            --alabama-crimson: #A60235;
+            --rosewood: #69021E;
+            --rich-black: #030206;
+            --cetacean-blue: #021233;
+            --french-plum: #710755;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--rich-black) 0%, var(--cetacean-blue) 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--alabama-crimson);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .logo span {
+            color: var(--alabama-crimson);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        
+        nav a:hover {
+            background-color: var(--alabama-crimson);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--alabama-crimson);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .tickets-grid {
+            display: grid;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .ticket-card {
+            background: rgba(3, 2, 6, 0.7);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid rgba(170, 2, 53, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .ticket-card:hover {
+            border-color: var(--alabama-crimson);
+            transform: translateY(-2px);
+        }
+        
+        .ticket-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .ticket-movie {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--alabama-crimson);
+        }
+        
+        .ticket-id {
+            background: var(--alabama-crimson);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .ticket-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .detail-label {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .seats-section {
+            margin: 20px 0;
+        }
+        
+        .seats-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .seat-tag {
+            background-color: var(--alabama-crimson);
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .ticket-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .ticket-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--alabama-crimson);
+        }
+        
+        .ticket-status {
+            background: #27ae60;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .no-tickets {
+            text-align: center;
+            padding: 60px 20px;
+            color: #aaa;
+        }
+        
+        .no-tickets-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(170, 2, 53, 0.3);
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Cine<span>Magic</span></div>
+            <nav>
+                <ul>
+                    <li><a href="/">Cartelera</a></li>
+                    <li><a href="/genres">Por Género</a></li>
+                    <li><a href="/ratings">Por Edad</a></li>
+                    <li><a href="/my_tickets" style="background-color: var(--alabama-crimson);">Mis Entradas</a></li>
+                    <li><a href="/dulceria" style="background-color: var(--alabama-crimson);">Dulcería</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <h1 class="section-title">Mis Entradas</h1>
+        
+        {% if reservations %}
+        <div class="tickets-grid">
+            {% for reservation in reservations %}
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <div class="ticket-movie">{{ reservation.movie_title }}</div>
+                    <div class="ticket-id">{{ reservation.id }}</div>
+                </div>
+                
+                <div class="ticket-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Sala</span>
+                        <span class="detail-value">{{ reservation.theater_name }}</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">Fecha y Hora</span>
+                        <span class="detail-value">{{ reservation.showtime }}</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">Cantidad</span>
+                        <span class="detail-value">{{ reservation.seats|length }} entradas</span>
+                    </div>
+                </div>
+                
+                <div class="seats-section">
+                    <div class="detail-label">Asientos Reservados</div>
+                    <div class="seats-list">
+                        {% for seat in reservation.seats %}
+                        <div class="seat-tag">{{ seat }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="ticket-footer">
+                    <div class="ticket-total">${{ "%.2f"|format(reservation.total) }}</div>
+                    <div class="ticket-status">CONFIRMADO</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-tickets">
+            <div class="no-tickets-icon">🎬</div>
+            <h2>No tienes entradas reservadas</h2>
+            <p>¡Descubre nuestras películas y reserva tus asientos!</p>
+            <a href="/" class="btn" style="margin-top: 20px;">Ver Cartelera</a>
+        </div>
+        {% endif %}
+        
+        <footer>
+            <p>&copy; 2025 Aris Y Monse CineMagic - Todos los derechos reservados</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmación - CineMagic</title>
+    <style>
+        :root {
+            --alabama-crimson: #A60235;
+            --rosewood: #69021E;
+            --rich-black: #030206;
+            --cetacean-blue: #021233;
+            --french-plum: #710755;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--rich-black) 0%, var(--cetacean-blue) 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .confirmation-container {
+            background: rgba(3, 2, 6, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            border: 2px solid var(--alabama-crimson);
+            box-shadow: 0 10px 30px rgba(170, 2, 53, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .confirmation-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--alabama-crimson);
+        }
+        
+        .confirmation-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+        
+        .ticket-info {
+            background: rgba(170, 2, 53, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 1px solid var(--alabama-crimson);
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .reservation-id {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--alabama-crimson);
+            margin: 15px 0;
+        }
+        
+        .seats-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        
+        .seat-tag {
+            background-color: var(--alabama-crimson);
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--alabama-crimson);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: var(--french-plum);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--alabama-crimson);
+        }
+        
+        .instructions {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmation-container">
+        <div class="success-icon">🎉</div>
+        <h1 class="confirmation-title">¡Pago Exitoso!</h1>
+        <p class="confirmation-subtitle">Tu reserva ha sido confirmada</p>
+        
+        <div class="reservation-id">
+            Número de Reserva: {{ reservation.id }}
+        </div>
+        
+        <div class="ticket-info">
+            <div class="info-item">
+                <span>Película:</span>
+                <span><strong>{{ reservation.movie_title }}</strong></span>
+            </div>
+            
+            <div class="info-item">
+                <span>Sala:</span>
+                <span>{{ reservation.theater_name }}</span>
+            </div>
+            
+            <div class="info-item">
+                <span>Función:</span>
+                <span>{{ reservation.showtime }}</span>
+            </div>
+            
+            <div class="info-item">
+                <span>Asientos:</span>
+                <div class="seats-list">
+                    {% for seat in reservation.seats %}
+                    <div class="seat-tag">{{ seat }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <span>Total Pagado:</span>
+                <span><strong>${{ "%.2f"|format(reservation.total) }}</strong></span>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            📧 Se ha enviado un correo de confirmación a tu email.<br>
+            🎬 Presenta este código en taquilla: <strong>{{ reservation.id }}</strong>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <a href="/my_tickets" class="btn">Ver Mis Entradas</a>
+            <a href="/" class="btn btn-secondary">Volver al Inicio</a>
+        </div>
+    </div>
+</body>
+</html>

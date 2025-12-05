@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMagic - Cartelera</title>
+    <style>
+        :root {
+            --alabama-crimson: #A60235;
+            --rosewood: #69021E;
+            --rich-black: #030206;
+            --cetacean-blue: #021233;
+            --french-plum: #710755;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--rich-black) 0%, var(--cetacean-blue) 100%);
+            color: white;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(170, 2, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(113, 7, 85, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--alabama-crimson);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 10px rgba(170, 2, 53, 0.7);
+        }
+        
+        .logo span {
+            color: var(--alabama-crimson);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: var(--alabama-crimson);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--alabama-crimson), var(--french-plum));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(170, 2, 53, 0.4);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+            background: rgba(3, 2, 6, 0.5);
+            border-radius: 15px;
+            border: 1px solid rgba(170, 2, 53, 0.3);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ccc;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Estilos para la galería de posters */
+        .posters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .poster-card {
+            background: rgba(3, 2, 6, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(170, 2, 53, 0.3);
+        }
+        
+        .poster-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(170, 2, 53, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .poster-card:hover::before {
+            left: 100%;
+        }
+        
+        .poster-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--alabama-crimson);
+            box-shadow: 0 20px 40px rgba(170, 2, 53, 0.2);
+        }
+        
+        .poster-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 3px solid rgba(170, 2, 53, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .poster-card:hover .poster-img {
+            transform: scale(1.05);
+            border-color: var(--alabama-crimson);
+        }
+        
+        .poster-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+            padding: 0 10px;
+        }
+        
+        .movie-badge {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: rgba(166, 2, 53, 0.9);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            z-index: 2;
+        }
+        
+        .movie-rating {
+            background-color: var(--alabama-crimson);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* Estilos para precios y salas */
+        .pricing-section {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(2, 18, 51, 0.5);
+            border-radius: 10px;
+            border: 1px solid rgba(170, 2, 53, 0.2);
+        }
+
+        .base-price {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .room-prices {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .room-price {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .classic-room {
+            background: linear-gradient(45deg, #2d3436, #636e72);
+            border: 1px solid #74b9ff;
+        }
+
+        .estelar-room {
+            background: linear-gradient(45deg, #e17055, #fdcb6e);
+            border: 1px solid #fdcb6e;
+        }
+
+        .premier-room {
+            background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+            border: 1px solid #a29bfe;
+        }
+
+        .room-type {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 3px;
+            font-size: 0.8em;
+        }
+
+        .room-cost {
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        .select-room-btn {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: var(--alabama-crimson);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .select-room-btn:hover {
+            background: var(--french-plum);
+            transform: translateY(-2px);
+        }
+
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .showtimes {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .showtime {
+            background-color: var(--french-plum);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            text-decoration: none;
+        }
+
+        .showtime:hover {
+            background-color: var(--alabama-crimson);
+        }
+
+        /* Animaciones */
+        .poster-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(170, 2, 53, 0.3);
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            .posters-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            .poster-img {
+                height: 300px;
+            }
+
+            .room-prices {
+                flex-direction: column;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .posters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Cine<span>Magic</span></div>
+            <nav>
+                <ul>
+                    <li><a href="/">Cartelera</a></li>
+                    <li><a href="/genres">Por Género</a></li>
+                    <li><a href="/ratings">Por Edad</a></li>
+                    <li><a href="/my_tickets">Mis Entradas</a></li>
+                    <li><a href="/dulceria" style="background-color: var(--alabama-crimson);">Dulcería</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <section class="hero">
+            <h1>Vive la Magia del Cine</h1>
+            <p>Descubre las mejores películas en una experiencia única con sonido envolvente y imagen de alta calidad.</p>
+            <a href="#posters" class="btn">Ver Cartelera</a>
+        </section>
+        
+        <section id="posters">
+            <h2 class="section-title">Nuestros Estrenos</h2>
+            <div class="posters-grid">
+                {% for movie in movies %}
+                <div class="poster-card">
+                    <div class="movie-badge">{{ movie.rating }}</div>
+                    
+                    <!-- Imágenes reales para TODAS las películas -->
+                    {% if movie.id == 1 %}
+                    <!-- TIM BURTON COLLECTION -->
+                    <img src="https://i.etsystatic.com/20322603/r/il/7d3ea2/2703079047/il_570xN.2703079047_aolj.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="poster-img">
+                    {% elif movie.id == 2 %}
+                    <!-- JUEGO DE GEMELAS -->
+                    <img src="https://m.media-amazon.com/images/S/pv-target-images/4bc127acb2b6d8cdf29b153a5caeef06812cd82d89fd7fbd38f7ac171dd36582.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="poster-img">
+                    {% elif movie.id == 3 %}
+                    <!-- MATILDA -->
+                    <img src="https://es.web.img2.acsta.net/pictures/14/04/01/10/42/226928.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="poster-img">
+                    {% elif movie.id == 4 %}
+                    <!-- EL NIÑO CON PIJAMA DE RAYAS -->
+                    <img src="https://m.media-amazon.com/images/I/61AazZTiMBL._AC_UF894,1000_QL80_.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="poster-img">
+                    {% elif movie.id == 5 %}
+                    <!-- SCREAM QUEENS -->
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2WAwzsx2zq02GQ1OpOLhM9RPe3CqQSl4G_Z3F8R-dfyraY7TUn_L_e7LyAhbD23G-8vvfFPwM9MtPW4r9ZveLBkH5ub3b48xIizCl6Z0&s=10" 
+                         alt="{{ movie.title }}" 
+                         class="poster-img">
+                    {% elif movie.id == 6 %}
+                    <!-- CRUELLA -->
+                    <img src="https://upload.wikimedia.org/wikipedia/en/f/f6/Cruella_2021_film_poster.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="poster-img">
+                    {% elif movie.id == 7 %}
+                    <!-- MEAN GIRLS -->
+                    <img src="https://play-lh.googleusercontent.com/FaBWrOOZBR3NcTCNKsUnKG3zzIIIYech-dwsCgw0XdLsN4WIM68k9pnh6YhTaVLsV9UL" 
+                         alt="{{ movie.title }}" 
+                         class="poster-img">
+                    {% elif movie.id == 8 %}
+                    <!-- LA RAZÓN DE ESTAR CONTIGO -->
+                    <img src="https://images.cdn2.buscalibre.com/fit-in/360x360/ea/00/ea007671aba745c25d52b378a5c60579.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="poster-img">
+                    {% elif movie.id == 9 %}
+                    <!-- ORGULLO Y PREJUICIO -->
+                    <img src="https://m.media-amazon.com/images/S/pv-target-images/15a41e61c30b3e9df74d61ac747fe3e1d5dc4ba30cf8ca3ac85a9148344efeba.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="poster-img">
+                    {% elif movie.id == 10 %}
+                    <!-- EL LIBRO DE LA VIDA -->
+                    <img src="https://es.web.img2.acsta.net/pictures/15/01/26/13/38/226702.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="poster-img">
+                    {% elif movie.id == 11 %}
+                    <!-- THE SPIDERWICK CHRONICLES -->
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPX1tudcunmiiXWauKY0Jm3tK7xOZTR7rxUVdrCLhQwmhPOyEmQrwert00F45qhql1fa7g&s=10" 
+                         alt="{{ movie.title }}" 
+                         class="poster-img">
+                    {% elif movie.id == 12 %}
+                    <!-- A TODOS LOS CHICOS DE QUE ME ENAMORE -->
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEMw7sukwlwgFSghDWTVMgSLxnv2BgUStvN8PrzlqsS_G7-awuW1cM01LJkc5AWP4POPNnrA&s=10" 
+                         alt="{{ movie.title }}" 
+                         class="poster-img">
+                    {% endif %}
+                    
+                    <div class="poster-title">{{ movie.title }}</div>
+                    <div class="movie-meta">
+                        <span>{{ movie.genres|join(', ') }}</span>
+                        <span>{{ movie.duration }}</span>
+                    </div>
+                    <div class="movie-rating">★ {{ movie.price|int }} MXN Base</div>
+                    
+                    <div class="pricing-section">
+                        <div class="base-price">Precios por Sala:</div>
+                        <div class="room-prices">
+                            <div class="room-price classic-room">
+                                <span class="room-type">Clásica</span>
+                                <span class="room-cost">${{ calculate_final_price(movie.price, 3)|int }}</span>
+                            </div>
+                            <div class="room-price estelar-room">
+                                <span class="room-type">Estelar</span>
+                                <span class="room-cost">${{ calculate_final_price(movie.price, 2)|int }}</span>
+                            </div>
+                            <div class="room-price premier-room">
+                                <span class="room-type">Premier</span>
+                                <span class="room-cost">${{ calculate_final_price(movie.price, 1)|int }}</span>
+                            </div>
+                        </div>
+                        <p class="movie-description" style="color: #ccc; font-size: 0.9rem; margin-bottom: 10px; line-height: 1.4;">{{ movie.description }}</p>
+                        <div class="showtimes">
+                            {% for showtime in movie.showtimes %}
+                            <a href="{{ url_for('movie_detail', movie_id=movie.id) }}" class="showtime">{{ showtime }}</a>
+                            {% endfor %}
+                        </div>
+                        <a href="{{ url_for('movie_detail', movie_id=movie.id) }}" class="select-room-btn">
+                            Ver Detalles y Reservar
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        
+        <footer>
+            <p>&copy; 2025 Aris Y Monse CineMagic - Todos los derechos reservados</p>
+        </footer>
+    </div>
+</body>
+</html>

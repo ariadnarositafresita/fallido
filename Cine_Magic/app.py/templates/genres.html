@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMagic - Por Género</title>
+    <style>
+        :root {
+            --alabama-crimson: #A60235;
+            --rosewood: #69021E;
+            --rich-black: #030206;
+            --cetacean-blue: #021233;
+            --french-plum: #710755;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--rich-black) 0%, var(--cetacean-blue) 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--alabama-crimson);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .logo span {
+            color: var(--alabama-crimson);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        
+        nav a:hover {
+            background-color: var(--alabama-crimson);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--alabama-crimson);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .genre-section {
+            margin-bottom: 50px;
+        }
+        
+        .genre-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--alabama-crimson);
+            border-bottom: 2px solid var(--french-plum);
+            padding-bottom: 10px;
+        }
+        
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .movie-card {
+            background: rgba(3, 2, 6, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(170, 2, 53, 0.3);
+        }
+        
+        .movie-poster {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, var(--cetacean-blue), var(--french-plum));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .movie-info {
+            padding: 20px;
+        }
+        
+        .movie-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        .movie-rating {
+            background-color: var(--alabama-crimson);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .movie-description {
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .showtimes {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .showtime {
+            background-color: var(--french-plum);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            text-decoration: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(170, 2, 53, 0.3);
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Cine<span>Magic</span></div>
+            <nav>
+                <ul>
+                    <li><a href="/">Cartelera</a></li>
+                    <li><a href="/genres">Por Género</a></li>
+                    <li><a href="/ratings">Por Edad</a></li>
+                    <li><a href="/dulceria" style="background-color: var(--alabama-crimson);">Dulcería</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <h1 class="section-title">Películas por Género</h1>
+
+        {% for genre, movies_in_genre in genres.items() %}
+        <div class="genre-section">
+            <h2 class="genre-title">{{ genre }}</h2>
+            <div class="movies-grid">
+                {% for movie in movies_in_genre %}
+                <div class="movie-card">
+                    <!-- Imágenes reales para cada película -->
+                    {% if movie.id == 1 %}
+                    <!-- TIM BURTON COLLECTION -->
+                    <img src="https://i.etsystatic.com/20322603/r/il/7d3ea2/2703079047/il_570xN.2703079047_aolj.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="movie-poster" style="object-fit: cover;">
+                    {% elif movie.id == 2 %}
+                    <!-- JUEGO DE GEMELAS -->
+                    <img src="https://m.media-amazon.com/images/S/pv-target-images/4bc127acb2b6d8cdf29b153a5caeef06812cd82d89fd7fbd38f7ac171dd36582.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="movie-poster" style="object-fit: cover;">
+                    {% elif movie.id == 3 %}
+                    <!-- MATILDA -->
+                    <img src="https://es.web.img2.acsta.net/pictures/14/04/01/10/42/226928.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="movie-poster" style="object-fit: cover;">
+                    {% elif movie.id == 4 %}
+                    <!-- EL NIÑO CON PIJAMA DE RAYAS -->
+                    <img src="https://m.media-amazon.com/images/I/61AazZTiMBL._AC_UF894,1000_QL80_.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="movie-poster" style="object-fit: cover;">
+                    {% elif movie.id == 5 %}
+                    <!-- SCREAM QUEENS -->
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2WAwzsx2zq02GQ1OpOLhM9RPe3CqQSl4G_Z3F8R-dfyraY7TUn_L_e7LyAhbD23G-8vvfFPwM9MtPW4r9ZveLBkH5ub3b48xIizCl6Z0&s=10" 
+                         alt="{{ movie.title }}" 
+                         class="movie-poster" style="object-fit: cover;">
+                    {% elif movie.id == 6 %}
+                    <!-- CRUELLA -->
+                    <img src="https://upload.wikimedia.org/wikipedia/en/f/f6/Cruella_2021_film_poster.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="movie-poster" style="object-fit: cover;">
+                    {% elif movie.id == 7 %}
+                    <!-- MEAN GIRLS -->
+                    <img src="https://play-lh.googleusercontent.com/FaBWrOOZBR3NcTCNKsUnKG3zzIIIYech-dwsCgw0XdLsN4WIM68k9pnh6YhTaVLsV9UL" 
+                         alt="{{ movie.title }}" 
+                         class="movie-poster" style="object-fit: cover;">
+                    {% elif movie.id == 8 %}
+                    <!-- LA RAZÓN DE ESTAR CONTIGO -->
+                    <img src="https://images.cdn2.buscalibre.com/fit-in/360x360/ea/00/ea007671aba745c25d52b378a5c60579.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="movie-poster" style="object-fit: cover;">
+                    {% elif movie.id == 9 %}
+                    <!-- ORGULLO Y PREJUICIO -->
+                    <img src="https://m.media-amazon.com/images/S/pv-target-images/15a41e61c30b3e9df74d61ac747fe3e1d5dc4ba30cf8ca3ac85a9148344efeba.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="movie-poster" style="object-fit: cover;">
+                    {% elif movie.id == 10 %}
+                    <!-- EL LIBRO DE LA VIDA -->
+                    <img src="https://es.web.img2.acsta.net/pictures/15/01/26/13/38/226702.jpg" 
+                         alt="{{ movie.title }}" 
+                         class="movie-poster" style="object-fit: cover;">
+                    {% elif movie.id == 11 %}
+                    <!-- THE SPIDERWICK CHRONICLES -->
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPX1tudcunmiiXWauKY0Jm3tK7xOZTR7rxUVdrCLhQwmhPOyEmQrwert00F45qhql1fa7g&s=10" 
+                         alt="{{ movie.title }}" 
+                         class="movie-poster" style="object-fit: cover;">
+                    {% elif movie.id == 12 %}
+                    <!-- A TODOS LOS CHICOS DE QUE ME ENAMORE -->
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEMw7sukwlwgFSghDWTVMgSLxnv2BgUStvN8PrzlqsS_G7-awuW1cM01LJkc5AWP4POPNnrA&s=10" 
+                         alt="{{ movie.title }}" 
+                         class="movie-poster" style="object-fit: cover;">
+                    {% else %}
+                    <div class="movie-poster">
+                        {{ movie.title }}
+                    </div>
+                    {% endif %}
+                    <div class="movie-info">
+                        <h3 class="movie-title">{{ movie.title }}</h3>
+                        <div class="movie-meta">
+                            <span>{{ movie.genres|join(', ') }}</span>
+                            <span class="movie-rating">{{ movie.rating }}</span>
+                        </div>
+                        <p class="movie-description">{{ movie.description }}</p>
+                        <div class="showtimes">
+                            {% for showtime in movie.showtimes %}
+                            <a href="/movie/{{ movie.id }}" class="showtime">{{ showtime }}</a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+        
+        <footer>
+            <p>&copy; 2025 Aris Y Monse CineMagic - Todos los derechos reservados</p>
+        </footer>
+    </div>
+</body>
+</html>

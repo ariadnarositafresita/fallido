@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservar - {{ movie.title }} - CineMagic</title>
+    <style>
+        :root {
+            --alabama-crimson: #A60235;
+            --rosewood: #69021E;
+            --rich-black: #030206;
+            --cetacean-blue: #021233;
+            --french-plum: #710755;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--rich-black) 0%, var(--cetacean-blue) 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--alabama-crimson);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .logo span {
+            color: var(--alabama-crimson);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        
+        nav a:hover {
+            background-color: var(--alabama-crimson);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--alabama-crimson);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: var(--french-plum);
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .booking-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .booking-title {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .booking-subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+        
+        .booking-content {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        
+        .seating-chart {
+            flex: 1;
+            background: rgba(3, 2, 6, 0.7);
+            border-radius: 10px;
+            padding: 30px;
+            border: 1px solid rgba(170, 2, 53, 0.3);
+        }
+        
+        .screen {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 15px;
+            background: rgba(170, 2, 53, 0.2);
+            border-radius: 5px;
+            font-weight: bold;
+            border: 1px solid var(--alabama-crimson);
+        }
+        
+        .seats-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .seat-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .row-label {
+            width: 30px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--alabama-crimson);
+        }
+        
+        .seat {
+            width: 35px;
+            height: 35px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+        
+        .seat.available {
+            background-color: #444;
+            border-color: #666;
+        }
+        
+        .seat.available:hover {
+            background-color: var(--french-plum);
+            transform: scale(1.1);
+        }
+        
+        .seat.selected {
+            background-color: var(--alabama-crimson);
+            border-color: white;
+            transform: scale(1.1);
+        }
+        
+        .seat.occupied {
+            background-color: var(--rosewood);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        
+        .booking-summary {
+            flex: 0 0 350px;
+            background: rgba(3, 2, 6, 0.7);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid rgba(170, 2, 53, 0.3);
+            position: sticky;
+            top: 20px;
+        }
+        
+        .summary-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--alabama-crimson);
+        }
+        
+        .summary-details {
+            margin-bottom: 20px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .selected-seats {
+            margin: 25px 0;
+        }
+        
+        .seat-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .seat-tag {
+            background-color: var(--alabama-crimson);
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+            border: 2px solid transparent;
+        }
+        
+        .available-color {
+            background-color: #444;
+            border-color: #666;
+        }
+        
+        .selected-color {
+            background-color: var(--alabama-crimson);
+            border-color: white;
+        }
+        
+        .occupied-color {
+            background-color: var(--rosewood);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(170, 2, 53, 0.3);
+            color: #aaa;
+        }
+        
+        .no-seats-message {
+            text-align: center;
+            color: #ff6b6b;
+            margin: 10px 0;
+            font-style: italic;
+        }
+        
+        .hidden-input {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Cine<span>Magic</span></div>
+            <nav>
+                <ul>
+                    <li><a href="/">Cartelera</a></li>
+                    <li><a href="/genres">Por Género</a></li>
+                    <li><a href="/ratings">Por Edad</a></li>
+                    <li><a href="/my_tickets">Mis Entradas</a></li>
+                    <li><a href="/dulceria" style="background-color: var(--alabama-crimson);">Dulcería</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <a href="/movie/{{ movie.id }}" class="btn">← Volver a Película</a>
+        
+        <div class="booking-header">
+            <h1 class="booking-title">{{ movie.title }}</h1>
+            <p class="booking-subtitle">{{ theater.name }} - {{ showtime }}</p>
+        </div>
+        
+        <form action="/reserve_seats" method="POST" id="booking-form">
+            <input type="hidden" name="movie_id" value="{{ movie.id }}">
+            <input type="hidden" name="theater_id" value="{{ theater_id }}">
+            <input type="hidden" name="showtime" value="{{ showtime }}">
+            
+            <div class="booking-content">
+                <div class="seating-chart">
+                    <div class="screen">🎬 PANTALLA 🎬</div>
+                    <div class="seats-container" id="seats-container">
+                        {% for row_label in row_labels %}
+                        <div class="seat-row">
+                            <div class="row-label">{{ row_label }}</div>
+                            {% for seat_num in range(1, theater.seats_per_row + 1) %}
+                            {% set seat_id = row_label ~ seat_num %}
+                            <div class="seat {% if seat_id in occupied_seats %}occupied{% else %}available{% endif %}"
+                                 data-seat="{{ seat_id }}"
+                                 onclick="toggleSeat(this)">
+                                {{ seat_num }}
+                                <input type="checkbox" class="hidden-input" name="selected_seats" value="{{ seat_id }}">
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color available-color"></div>
+                            <span>Disponible</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color selected-color"></div>
+                            <span>Seleccionado</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color occupied-color"></div>
+                            <span>Ocupado</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="booking-summary">
+                    <h2 class="summary-title">Resumen de Compra</h2>
+                    <div class="summary-details">
+                        <div class="summary-item">
+                            <span>Película:</span>
+                            <span>{{ movie.title }}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Sala:</span>
+                            <span>{{ theater.name }}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Función:</span>
+                            <span>{{ showtime }}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Precio por asiento:</span>
+                            <span>${{ "%.2f"|format(movie.price) }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="selected-seats">
+                        <h3>Asientos Seleccionados</h3>
+                        <div class="seat-list" id="selected-seats-list">
+                            <div class="no-seats-message">No hay asientos seleccionados</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-item total">
+                        <span>Total:</span>
+                        <span>$<span id="total-price">0.00</span></span>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="confirm-booking" style="width: 100%; margin-top: 20px;" disabled>
+                        Continuar al Pago
+                    </button>
+                </div>
+            </div>
+        </form>
+        
+        <footer>
+            <p>&copy; 2025 Aris Y Monse CineMagic - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        let selectedSeats = [];
+        const seatPrice = {{ movie.price }};
+        
+        function toggleSeat(seatElement) {
+            const seatId = seatElement.getAttribute('data-seat');
+            const checkbox = seatElement.querySelector('input[type="checkbox"]');
+            
+            if (seatElement.classList.contains('occupied')) {
+                return; // No hacer nada si está ocupado
+            }
+            
+            if (seatElement.classList.contains('selected')) {
+                // Deseleccionar
+                seatElement.classList.remove('selected');
+                checkbox.checked = false;
+                selectedSeats = selectedSeats.filter(seat => seat !== seatId);
+            } else {
+                // Seleccionar
+                seatElement.classList.add('selected');
+                checkbox.checked = true;
+                selectedSeats.push(seatId);
+            }
+            
+            updateBookingSummary();
+        }
+        
+        function updateBookingSummary() {
+            const selectedSeatsList = document.getElementById('selected-seats-list');
+            const totalPriceElement = document.getElementById('total-price');
+            const confirmButton = document.getElementById('confirm-booking');
+            
+            // Actualizar lista de asientos
+            if (selectedSeats.length > 0) {
+                selectedSeatsList.innerHTML = selectedSeats.map(seat => 
+                    `<div class="seat-tag">${seat}</div>`
+                ).join('');
+            } else {
+                selectedSeatsList.innerHTML = '<div class="no-seats-message">No hay asientos seleccionados</div>';
+            }
+            
+            // Actualizar total
+            const total = selectedSeats.length * seatPrice;
+            totalPriceElement.textContent = total.toFixed(2);
+            
+            // Habilitar/deshabilitar botón
+            confirmButton.disabled = selectedSeats.length === 0;
+        }
+        
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Sistema de asientos inicializado');
+            console.log('Precio por asiento:', seatPrice);
+            updateBookingSummary();
+        });
+    </script>
+</body>
+</html>

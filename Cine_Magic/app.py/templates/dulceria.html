@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulcería - CineMagic</title>
+    <style>
+        :root {
+            --alabama-crimson: #A60235;
+            --rosewood: #69021E;
+            --rich-black: #030206;
+            --cetacean-blue: #021233;
+            --french-plum: #710755;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--rich-black) 0%, var(--cetacean-blue) 100%);
+            color: white;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(170, 2, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(113, 7, 85, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--alabama-crimson);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 10px rgba(170, 2, 53, 0.7);
+        }
+        
+        .logo span {
+            color: var(--alabama-crimson);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: var(--alabama-crimson);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--alabama-crimson), var(--french-plum));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(170, 2, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--alabama-crimson);
+        }
+
+        .btn-secondary:hover {
+            background: var(--alabama-crimson);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            margin: 40px 0 20px 0;
+            color: var(--alabama-crimson);
+            border-bottom: 2px solid var(--french-plum);
+            padding-bottom: 10px;
+        }
+
+        /* Grid de productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background: rgba(3, 2, 6, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(170, 2, 53, 0.3);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--alabama-crimson);
+            box-shadow: 0 20px 40px rgba(170, 2, 53, 0.2);
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 3px solid rgba(170, 2, 53, 0.3);
+        }
+        
+        .product-card:hover .product-img {
+            border-color: var(--alabama-crimson);
+        }
+        
+        .product-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .product-description {
+            color: #ccc;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .product-price {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--alabama-crimson);
+            margin-bottom: 15px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .quantity-btn {
+            background: var(--alabama-crimson);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(170, 2, 53, 0.3);
+            color: white;
+            border-radius: 5px;
+            padding: 5px;
+        }
+
+        .add-to-cart-btn {
+            background: var(--alabama-crimson);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--french-plum);
+            transform: translateY(-2px);
+        }
+
+        .cart-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--alabama-crimson);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .cart-indicator a {
+            color: white;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(170, 2, 53, 0.3);
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Cine<span>Magic</span></div>
+            <nav>
+                <ul>
+                    <li><a href="/">Cartelera</a></li>
+                    <li><a href="/genres">Por Género</a></li>
+                    <li><a href="/ratings">Por Edad</a></li>
+                    <li><a href="/my_tickets">Mis Entradas</a></li>
+                    <li><a href="/dulceria" style="background-color: var(--alabama-crimson);">Dulcería</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Indicador del carrito -->
+        {% set total_items = session.get('carrito_dulceria', [])|length %}
+        <div class="cart-indicator">
+            <a href="/carrito_dulceria">
+                🛒 Carrito ({{ total_items }})
+            </a>
+        </div>
+        
+        <section class="hero">
+            <h1>Dulcería CineMagic</h1>
+            <p>Disfruta de deliciosos snacks y combos mientras ves tu película favorita</p>
+            <a href="/carrito_dulceria" class="btn">Ver Mi Carrito</a>
+        </section>
+
+        <!-- Combos -->
+        <h2 class="category-title">Combos Especiales</h2>
+        <div class="products-grid">
+            {% for combo in combos %}
+            <div class="product-card">
+                <img src="{{ combo.image }}" alt="{{ combo.name }}" class="product-img">
+                <div class="product-title">{{ combo.name }}</div>
+                <div class="product-description">{{ combo.description }}</div>
+                <div class="product-price">${{ "%.2f"|format(combo.price) }} MXN</div>
+                
+                <form action="/agregar_carrito_dulceria" method="POST" class="add-to-cart-form">
+                    <input type="hidden" name="item_id" value="{{ combo.id }}">
+                    <div class="quantity-selector">
+                        <button type="button" class="quantity-btn" onclick="decrementQuantity({{ combo.id }})">-</button>
+                        <input type="number" name="quantity" value="1" min="1" max="10" class="quantity-input" id="quantity-{{ combo.id }}">
+                        <button type="button" class="quantity-btn" onclick="incrementQuantity({{ combo.id }})">+</button>
+                    </div>
+                    <button type="submit" class="add-to-cart-btn">Agregar al Carrito</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Snacks Individuales -->
+        <h2 class="category-title">Snacks Individuales</h2>
+        <div class="products-grid">
+            {% for snack in snacks %}
+            <div class="product-card">
+                <img src="{{ snack.image }}" alt="{{ snack.name }}" class="product-img">
+                <div class="product-title">{{ snack.name }}</div>
+                <div class="product-description">{{ snack.description }}</div>
+                <div class="product-price">${{ "%.2f"|format(snack.price) }} MXN</div>
+                
+                <form action="/agregar_carrito_dulceria" method="POST" class="add-to-cart-form">
+                    <input type="hidden" name="item_id" value="{{ snack.id }}">
+                    <div class="quantity-selector">
+                        <button type="button" class="quantity-btn" onclick="decrementQuantity({{ snack.id }})">-</button>
+                        <input type="number" name="quantity" value="1" min="1" max="10" class="quantity-input" id="quantity-{{ snack.id }}">
+                        <button type="button" class="quantity-btn" onclick="incrementQuantity({{ snack.id }})">+</button>
+                    </div>
+                    <button type="submit" class="add-to-cart-btn">Agregar al Carrito</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <footer>
+            <p>&copy; 2025 Aris Y Monse CineMagic - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        function incrementQuantity(itemId) {
+            const input = document.getElementById('quantity-' + itemId);
+            if (parseInt(input.value) < 10) {
+                input.value = parseInt(input.value) + 1;
+            }
+        }
+
+        function decrementQuantity(itemId) {
+            const input = document.getElementById('quantity-' + itemId);
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+    </script>
+</body>
+</html>

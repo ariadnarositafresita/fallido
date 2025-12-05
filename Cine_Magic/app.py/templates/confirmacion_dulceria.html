@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmación - Dulcería CineMagic</title>
+    <style>
+        :root {
+            --alabama-crimson: #A60235;
+            --rosewood: #69021E;
+            --rich-black: #030206;
+            --cetacean-blue: #021233;
+            --french-plum: #710755;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--rich-black) 0%, var(--cetacean-blue) 100%);
+            color: white;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(170, 2, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(113, 7, 85, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--alabama-crimson);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 10px rgba(170, 2, 53, 0.7);
+        }
+        
+        .logo span {
+            color: var(--alabama-crimson);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: var(--alabama-crimson);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--alabama-crimson), var(--french-plum));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(170, 2, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--alabama-crimson);
+        }
+
+        .btn-secondary:hover {
+            background: var(--alabama-crimson);
+        }
+
+        .confirmation-card {
+            background: rgba(3, 2, 6, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(170, 2, 53, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .confirmation-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--alabama-crimson);
+        }
+
+        .confirmation-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .code-container {
+            background: rgba(170, 2, 53, 0.1);
+            border: 2px dashed var(--alabama-crimson);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .code-label {
+            font-size: 1rem;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .code-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--alabama-crimson);
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(170, 2, 53, 0.5);
+        }
+
+        /* QR REAL Container - NUEVO ESTILO */
+        .qr-real-container {
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            border: 3px solid var(--alabama-crimson);
+            max-width: 320px;
+        }
+        
+        .qr-real-image {
+            width: 220px;
+            height: 220px;
+            border: 2px solid #333;
+            border-radius: 8px;
+            margin: 0 auto 15px;
+            display: block;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .qr-real-text {
+            color: #333;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+        
+        .qr-info {
+            background: rgba(170, 2, 53, 0.08);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid var(--alabama-crimson);
+            text-align: left;
+        }
+        
+        .qr-info h4 {
+            color: var(--alabama-crimson);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .qr-info p {
+            color: #666;
+            font-size: 0.85rem;
+            margin: 0;
+            line-height: 1.4;
+        }
+        
+        .qr-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        
+        .qr-btn {
+            background: var(--alabama-crimson);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .qr-btn:hover {
+            background: var(--rosewood);
+            transform: translateY(-2px);
+        }
+
+        /* QR Code Container Original */
+        .qr-container {
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            display: inline-block;
+            max-width: 250px;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: bold;
+            margin: 0 auto;
+            border: 3px solid var(--alabama-crimson);
+        }
+
+        .qr-text {
+            color: #333;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .instructions {
+            background: rgba(2, 18, 51, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .instructions h3 {
+            color: var(--alabama-crimson);
+            margin-bottom: 15px;
+        }
+
+        .instructions ol {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+
+        .order-details {
+            background: rgba(2, 18, 51, 0.3);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(170, 2, 53, 0.2);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #ccc;
+        }
+
+        .detail-value {
+            font-weight: bold;
+        }
+
+        .total-row {
+            border-top: 2px solid var(--french-plum);
+            margin-top: 10px;
+            padding-top: 15px;
+            font-size: 1.2em;
+        }
+
+        .total-value {
+            color: var(--alabama-crimson);
+            font-weight: bold;
+        }
+
+        .receipt-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .print-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .print-btn:hover {
+            background: #45a049;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(170, 2, 53, 0.3);
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            .confirmation-card {
+                padding: 30px 20px;
+            }
+            
+            .code-value {
+                font-size: 2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .qr-real-container {
+                padding: 15px;
+                max-width: 280px;
+            }
+            
+            .qr-real-image {
+                width: 180px;
+                height: 180px;
+            }
+        }
+
+        @media print {
+            .confirmation-card {
+                box-shadow: none;
+                border: 2px solid #000;
+            }
+            
+            .btn, .action-buttons, header, footer, .instructions {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Cine<span>Magic</span></div>
+            <nav>
+                <ul>
+                    <li><a href="/">Cartelera</a></li>
+                    <li><a href="/genres">Por Género</a></li>
+                    <li><a href="/ratings">Por Edad</a></li>
+                    <li><a href="/my_tickets">Mis Entradas</a></li>
+                    <li><a href="/dulceria" style="background-color: var(--alabama-crimson);">Dulcería</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="confirmation-card">
+            <div class="success-icon">🎉</div>
+            <h1 class="confirmation-title">¡Compra Exitosa!</h1>
+            <p class="confirmation-subtitle">Tu pedido de dulcería ha sido procesado correctamente</p>
+            
+            <!-- MOSTRAR CÓDIGO SEGURO -->
+            <div class="code-container">
+                <div class="code-label">CÓDIGO DE RECOGIDA</div>
+                {% if compra and compra.get('codigo') %}
+                <div class="code-value">{{ compra.get('codigo') }}</div>
+                {% else %}
+                <div class="code-value">CÓDIGO NO DISPONIBLE</div>
+                {% endif %}
+            </div>
+
+            <!-- QR REAL - MOSTRAR QR REAL -->
+            {% if compra and compra.get('qr_base64') %}
+            <div class="qr-real-container">
+                <img src="data:image/png;base64,{{ compra.get('qr_base64') }}" 
+                     alt="QR Code para la compra {{ compra.get('codigo') }}"
+                     class="qr-real-image">
+                <div class="qr-real-text">
+                    <strong>Escanea en la dulcería</strong><br>
+                    Código: {{ compra.get('codigo') }}
+                </div>
+                
+                <div class="qr-info">
+                    <h4>💡 ¿Cómo usar?</h4>
+                    <p>Muestra este código QR en la dulcería para recoger tu pedido rápidamente.</p>
+                </div>
+                
+                <div class="qr-actions">
+                    <a href="javascript:void(0);" onclick="descargarQR()" class="qr-btn">📥 Descargar QR</a>
+                    <a href="javascript:window.print()" class="qr-btn">🖨️ Imprimir</a>
+                </div>
+            </div>
+            {% else %}
+            <!-- QR Code Placeholder - SOLO SI NO HAY QR REAL -->
+            <div class="qr-container">
+                <div class="qr-placeholder">
+                    {% if compra and compra.get('codigo') %}
+                    QR: {{ compra.get('codigo') }}
+                    {% else %}
+                    QR NO DISPONIBLE
+                    {% endif %}
+                </div>
+                <div class="qr-text">Escanéame en la dulcería</div>
+            </div>
+            {% endif %}
+
+            <div class="instructions">
+                <h3>📋 Instrucciones para recoger tu pedido:</h3>
+                <ol>
+                    <li>Acude a la dulcería de CineMagic</li>
+                    <li>Muestra este código al personal: 
+                        <strong>
+                            {% if compra and compra.get('codigo') %}
+                            {{ compra.get('codigo') }}
+                            {% else %}
+                            CÓDIGO NO DISPONIBLE
+                            {% endif %}
+                        </strong>
+                        {% if compra and compra.get('qr_base64') %}
+                        <span style="color: #4CAF50; margin-left: 10px;">(o escanea el QR)</span>
+                        {% endif %}
+                    </li>
+                    <li>Recibe tus productos frescos y listos para disfrutar</li>
+                    <li>¡Disfruta de tu película con tus snacks!</li>
+                </ol>
+            </div>
+
+            <div class="order-details">
+                <h3>Recibo de Compra:</h3>
+                <div class="detail-row">
+                    <span class="detail-label">Código:</span>
+                    <span class="detail-value">
+                        {% if compra and compra.get('codigo') %}
+                        {{ compra.get('codigo') }}
+                        {% else %}
+                        NO DISPONIBLE
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Fecha y Hora:</span>
+                    <span class="detail-value">
+                        {% if compra and compra.get('fecha') %}
+                        {{ compra.get('fecha') }}
+                        {% else %}
+                        NO DISPONIBLE
+                        {% endif %}
+                    </span>
+                </div>
+                
+                <h4 style="color: var(--alabama-crimson); margin-top: 15px;">Productos:</h4>
+                {% if compra and compra.get('items') %}
+                    {% for item in compra.get('items', []) %}
+                    <div class="detail-row">
+                        <span class="detail-label">
+                            {{ item.get('name', 'Producto') }} 
+                            (x{{ item.get('quantity', 1) }})
+                        </span>
+                        <span class="detail-value">
+                            ${{ "%.2f"|format(item.get('subtotal', 0)) }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="detail-row">
+                        <span class="detail-label">No hay productos registrados</span>
+                        <span class="detail-value">$0.00</span>
+                    </div>
+                {% endif %}
+                
+                <div class="detail-row total-row">
+                    <span class="detail-label">Total:</span>
+                    <span class="detail-value total-value">
+                        ${{ "%.2f"|format(compra.get('total', 0) if compra else 0) }} MXN
+                    </span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Estado:</span>
+                    <span class="detail-value" style="color: #4CAF50;">
+                        {{ compra.get('status', 'CONFIRMADO') if compra else 'NO DISPONIBLE' }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="/mis_compras_dulceria" class="btn">Ver Mis Compras</a>
+                <a href="/dulceria" class="btn btn-secondary">Hacer Otro Pedido</a>
+                <a href="/" class="btn btn-secondary">Volver al Inicio</a>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2025 Aris Y Monse CineMagic - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        // Función para descargar el QR
+        function descargarQR() {
+            {% if compra and compra.get('qr_base64') %}
+            try {
+                const qrBase64 = "{{ compra.get('qr_base64') }}";
+                const codigo = "{{ compra.get('codigo', 'compra') }}";
+                
+                // Crear un enlace temporal para descargar
+                const link = document.createElement('a');
+                link.href = 'data:image/png;base64,' + qrBase64;
+                link.download = `cine_magic_qr_${codigo}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                alert(`QR descargado como: cine_magic_qr_${codigo}.png`);
+            } catch (error) {
+                console.error('Error al descargar QR:', error);
+                alert('Error al descargar el QR. Intenta imprimir la página en su lugar.');
+            }
+            {% else %}
+            alert('QR no disponible para descargar');
+            {% endif %}
+        }
+
+        // Verificar en consola que tenemos los datos
+        console.log("Compra data disponible:", {{ compra is defined }});
+        {% if compra %}
+        console.log("Código de compra:", "{{ compra.get('codigo', 'NO DISPONIBLE') }}");
+        console.log("Total:", {{ compra.get('total', 0) }});
+        console.log("Items:", {{ compra.get('items', [])|tojson }});
+        console.log("Tiene QR:", {{ 'qr_base64' in compra }});
+        {% endif %}
+        
+        // Verificar si hay QR real
+        window.addEventListener('load', function() {
+            {% if compra and compra.get('qr_base64') %}
+            console.log("✅ QR real disponible. Tamaño base64:", "{{ compra.get('qr_base64')|length }} caracteres");
+            {% else %}
+            console.log("⚠️ No hay QR real disponible. Mostrando placeholder.");
+            {% endif %}
+        });
+    </script>
+</body>
+</html>

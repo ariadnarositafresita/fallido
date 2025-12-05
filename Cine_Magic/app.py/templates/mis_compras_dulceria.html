@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Compras - Dulcería CineMagic</title>
+    <style>
+        :root {
+            --alabama-crimson: #A60235;
+            --rosewood: #69021E;
+            --rich-black: #030206;
+            --cetacean-blue: #021233;
+            --french-plum: #710755;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--rich-black) 0%, var(--cetacean-blue) 100%);
+            color: white;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(170, 2, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(113, 7, 85, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--alabama-crimson);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 10px rgba(170, 2, 53, 0.7);
+        }
+        
+        .logo span {
+            color: var(--alabama-crimson);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: var(--alabama-crimson);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--alabama-crimson), var(--french-plum));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(170, 2, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--alabama-crimson);
+        }
+
+        .btn-secondary:hover {
+            background: var(--alabama-crimson);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .purchases-container {
+            margin-bottom: 40px;
+        }
+
+        .purchase-card {
+            background: rgba(3, 2, 6, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(170, 2, 53, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .purchase-card:hover {
+            border-color: var(--alabama-crimson);
+            box-shadow: 0 10px 25px rgba(170, 2, 53, 0.2);
+        }
+
+        .purchase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--french-plum);
+        }
+
+        .purchase-code {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--alabama-crimson);
+        }
+
+        .purchase-date {
+            color: #ccc;
+            font-size: 0.9em;
+        }
+
+        .purchase-status {
+            background: #4CAF50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .purchase-items {
+            margin-bottom: 20px;
+        }
+
+        .purchase-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(170, 2, 53, 0.2);
+        }
+
+        .purchase-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .item-details {
+            color: #ccc;
+            font-size: 0.9em;
+        }
+
+        .item-quantity {
+            color: #aaa;
+        }
+
+        .item-price {
+            font-weight: bold;
+            color: var(--alabama-crimson);
+        }
+
+        .purchase-total {
+            text-align: right;
+            padding-top: 15px;
+            border-top: 2px solid var(--french-plum);
+        }
+
+        .total-amount {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--alabama-crimson);
+        }
+
+        .instructions-box {
+            background: rgba(170, 2, 53, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid var(--alabama-crimson);
+        }
+
+        .instructions-box p {
+            margin: 0;
+            color: #ccc;
+            font-size: 0.9em;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(170, 2, 53, 0.3);
+            color: #aaa;
+        }
+
+        /* NUEVO: Estilos para el QR */
+        .qr-container {
+            text-align: center;
+            padding: 15px;
+            margin-top: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border: 1px solid rgba(170, 2, 53, 0.3);
+        }
+        
+        .qr-title {
+            color: var(--alabama-crimson);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .qr-image {
+            max-width: 150px;
+            height: auto;
+            margin: 10px auto;
+            display: block;
+            border: 2px solid var(--alabama-crimson);
+            border-radius: 8px;
+            padding: 8px;
+            background: white;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .qr-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .qr-instructions {
+            font-size: 0.9em;
+            color: #ccc;
+            margin-top: 10px;
+        }
+        
+        .qr-instructions p {
+            margin: 5px 0;
+        }
+        
+        /* NUEVO: Modal para QR grande */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: rgba(3, 2, 6, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid var(--alabama-crimson);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2em;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            cursor: pointer;
+        }
+        
+        .modal-qr-image {
+            max-width: 250px;
+            height: auto;
+            margin: 20px auto;
+            border: 3px solid var(--alabama-crimson);
+            border-radius: 10px;
+            padding: 10px;
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            .purchase-header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .purchase-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Cine<span>Magic</span></div>
+            <nav>
+                <ul>
+                    <li><a href="/">Cartelera</a></li>
+                    <li><a href="/genres">Por Género</a></li>
+                    <li><a href="/ratings">Por Edad</a></li>
+                    <li><a href="/my_tickets">Mis Entradas</a></li>
+                    <li><a href="/dulceria" style="background-color: var(--alabama-crimson);">Dulcería</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <h1 class="section-title">Mis Compras de Dulcería</h1>
+
+        <div class="purchases-container">
+            {% if compras %}
+                {% for compra in compras|reverse %}
+                <div class="purchase-card">
+                    <div class="purchase-header">
+                        <div class="purchase-code">{{ compra.codigo }}</div>
+                        <div class="purchase-date">{{ compra.fecha }}</div>
+                        <div class="purchase-status">{{ compra.status }}</div>
+                    </div>
+                    
+                    <div class="purchase-items">
+                        <!-- CORRECCIÓN SIMPLIFICADA: Solo mostrar si items existe y es iterable -->
+                        {% if compra.items %}
+                            {% if compra.items is iterable %}
+                                {% for item in compra.items %}
+                                    {% if item is mapping %} {# Verificar que item es un diccionario #}
+                                    <div class="purchase-item">
+                                        <div class="item-info">
+                                            <div class="item-name">{{ item.name|default('Producto sin nombre') }}</div>
+                                            <div class="item-details">{{ item.description|default('Sin descripción') }}</div>
+                                            <div class="item-quantity">Cantidad: {{ item.quantity|default(1) }}</div>
+                                        </div>
+                                        <div class="item-price">
+                                            ${% if item.subtotal is defined %}
+                                                {{ "%.2f"|format(item.subtotal) }}
+                                            {% else %}
+                                                0.00
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    {% else %}
+                                    <div class="purchase-item">
+                                        <div class="item-info">
+                                            <div class="item-name">Formato de item incorrecto</div>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                {% endfor %}
+                            {% else %}
+                            <div class="purchase-item">
+                                <div class="item-info">
+                                    <div class="item-name">Los datos no están en formato lista</div>
+                                    <div class="item-details">Tipo: {{ compra.items.__class__.__name__ }}</div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        {% else %}
+                            <div class="purchase-item">
+                                <div class="item-info">
+                                    <div class="item-name">No hay productos en esta compra</div>
+                                    <div class="item-details">La compra está vacía o no tiene items</div>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="purchase-total">
+                        <div class="total-amount">Total: ${{ "%.2f"|format(compra.total) }} MXN</div>
+                    </div>
+                    
+                    <div class="instructions-box">
+                        <p>📋 <strong>Para recoger:</strong> Muestra el código {{ compra.codigo }} en la dulcería</p>
+                    </div>
+                    
+                    <!-- NUEVO: Sección QR -->
+                    {% if compra.qr_base64 %}
+                    <div class="qr-container" onclick="showQRModal('{{ compra.qr_base64 }}', '{{ compra.codigo }}')">
+                        <div class="qr-title">📱 Código QR de la Compra</div>
+                        <img src="data:image/png;base64,{{ compra.qr_base64 }}" 
+                             alt="QR de compra {{ compra.codigo }}" 
+                             class="qr-image">
+                        <div class="qr-instructions">
+                            <p><strong>Haz clic en el QR para verlo más grande</strong></p>
+                            <p>Presenta este código QR en la dulcería para canjear tu compra</p>
+                            <p><small>Código: {{ compra.codigo }}</small></p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <h3>No tienes compras de dulcería</h3>
+                    <p>¡Descubre nuestros deliciosos combos y snacks!</p>
+                    <div class="action-buttons">
+                        <a href="/dulceria" class="btn">Ir a la Dulcería</a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="action-buttons">
+            <a href="/dulceria" class="btn">Seguir Comprando</a>
+            <a href="/" class="btn btn-secondary">Volver al Inicio</a>
+        </div>
+        
+        <footer>
+            <p>&copy; 2025 Aris Y Monse CineMagic - Todos los derechos reservados</p>
+        </footer>
+    </div>
+    
+    <!-- NUEVO: Modal para QR grande -->
+    <div id="qrModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeQRModal()">&times;</button>
+            <h3 style="color: var(--alabama-crimson);">Código QR de Compra</h3>
+            <div id="modalQRContent"></div>
+            <p id="modalQRCode" style="margin-top: 15px; font-family: monospace; font-size: 1.1em;"></p>
+            <p style="color: #ccc; margin-top: 10px; font-size: 0.9em;">Escanea este código en la dulcería para canjear tu compra</p>
+        </div>
+    </div>
+
+    <script>
+        // Función para mostrar el modal con el QR
+        function showQRModal(qrBase64, codigo) {
+            const modal = document.getElementById('qrModal');
+            const modalContent = document.getElementById('modalQRContent');
+            const modalCode = document.getElementById('modalQRCode');
+            
+            // Insertar la imagen QR
+            modalContent.innerHTML = `
+                <img src="data:image/png;base64,${qrBase64}" 
+                     alt="QR de compra ${codigo}" 
+                     class="modal-qr-image">
+            `;
+            
+            // Mostrar el código
+            modalCode.textContent = codigo;
+            
+            // Mostrar modal
+            modal.style.display = 'flex';
+            
+            // Prevenir scroll del body
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Función para cerrar el modal
+        function closeQRModal() {
+            const modal = document.getElementById('qrModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Cerrar modal con ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeQRModal();
+            }
+        });
+        
+        // Cerrar modal al hacer clic fuera del contenido
+        document.getElementById('qrModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeQRModal();
+            }
+        });
+        
+        // Inicialización cuando carga la página
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Página de compras de dulcería cargada correctamente');
+        });
+    </script>
+</body>
+</html>
